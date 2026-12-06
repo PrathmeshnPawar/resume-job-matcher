@@ -20,6 +20,8 @@ services:
       ADZUNA_APP_KEY: ${ADZUNA_APP_KEY}
       DATABASE_URL: postgresql://matcher_admin:dbpassword123@db:5432/resumematcher
       THEIRSTACK_API_KEY: ${THEIRSTACK_API_KEY}
+      RAPIDAPI_KEY: ${RAPIDAPI_KEY}
+      SECRET_KEY: ${SECRET_KEY}
     volumes:
       - .:/code
     ports:

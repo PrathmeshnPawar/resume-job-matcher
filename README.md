@@ -76,12 +76,20 @@ Create a `.env` file in the root directory:
 # Database (Use local or cloud URL)
 DATABASE_URL=postgresql://matcher_admin:dbpassword123@db:5432/resumematcher
 
-# API Key for Job Search (Get free key from TheirStack)
-THEIRSTACK_API_KEY=your_api_key_here
+# Job search (JSearch on RapidAPI)
+RAPIDAPI_KEY=your_rapidapi_key
 
-# Security
-SECRET_KEY=supersecretkey
+# AI feedback (Google AI Studio)
+GEMINI_API_KEY=your_gemini_key
+# Optional: pin a model instead of the default gemini-flash-latest
+# GEMINI_MODEL=gemini-2.5-flash
+
+# Signs login tokens. Generate one with:
+#   python -c "import secrets; print(secrets.token_urlsafe(48))"
+SECRET_KEY=change_me
 ```
+
+Never commit `.env` or any file containing these values.
 
 ### 3\. Run with Docker (Recommended)
 
