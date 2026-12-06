@@ -40,6 +40,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 # Setup Logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("app")
+logging.getLogger("httpx").setLevel(logging.WARNING)  # don't log request URLs
 
 # 2. Database Setup
 engine = create_engine(DATABASE_URL)
@@ -302,9 +303,9 @@ def call_gemini(prompt_text: str, job_desc: str = None) -> Union[str, dict]:
     if not GEMINI_API_KEY:
         return "AI Critique Unavailable (Missing API Key)" if job_desc else {}
     
-    model = "gemini-2.0-flash"
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-    headers = {"Content-Type": "application/json"}
+    model = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    headers = {"Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY}
     
     # Mode 1: Match Critique (Text Output)
     # Mode 1: Match Critique (Text Output)
