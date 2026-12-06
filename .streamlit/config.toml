@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#1D2A3A"
+backgroundColor = "#EDF0F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1D2A3A"
+borderColor = "#D5DAE0"
+baseRadius = "6px"
+font = "Schibsted Grotesk:https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 10

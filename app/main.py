@@ -33,7 +33,7 @@ RAPIDAPI_HOST = os.getenv("RAPIDAPI_HOST", "jsearch.p.rapidapi.com")
 # AI Config
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 # Security Config
-SECRET_KEY = "YOUR_SUPER_SECRET_KEY_HERE"  # Change this in production!
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -41,6 +41,12 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("app")
 logging.getLogger("httpx").setLevel(logging.WARNING)  # don't log request URLs
+
+if not SECRET_KEY:
+    # Without a fixed key, every restart signs users out. Set SECRET_KEY in the environment.
+    import secrets
+    SECRET_KEY = secrets.token_urlsafe(48)
+    logger.warning("SECRET_KEY is not set; using a random key for this process only")
 
 # 2. Database Setup
 engine = create_engine(DATABASE_URL)
@@ -403,6 +409,8 @@ async def match_resume(
     file: UploadFile = File(...), 
     job_description: str = Form(...),
     job_skills: str = Form(""), 
+    job_title: str = Form(""),
+    company: str = Form(""),
     current_user: User = Depends(get_current_user), 
     db: Session = Depends(get_db)
 ):
@@ -434,8 +442,8 @@ async def match_resume(
 
     db.add(Match(
         user_id=current_user.id, 
-        job_title=job_description[:50] + "...", 
-        company="Unknown", 
+        job_title=job_title or (job_description[:50] + "..."),
+        company=company or "Unknown",
         match_score=score,
         ai_feedback=ai_critique 
     ))

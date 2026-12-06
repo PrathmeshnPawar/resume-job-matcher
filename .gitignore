@@ -1,2 +1,9 @@
 #Add .env to .gitignore to keep safe your credentials
 .env
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Local notes that may hold connection strings or keys
+imp_connections.txt
